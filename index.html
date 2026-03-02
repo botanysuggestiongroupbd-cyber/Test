@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<h2 id="output">Loading...</h2>
+
+<script>
+const supabase = window.supabase.createClient(
+  "https://xnuusyofmztvarrpaffd.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhudXVzeW9mbXp0dmFycnBhZmZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIzMTMzMzksImV4cCI6MjA4Nzg4OTMzOX0.demApRqInKqniHkogGSvmVPrEdek3S4WqX7NNNfP0cI"
+);
+
+async function test(){
+  const { data, error } = await supabase
+    .from("settings")
+    .select("*");
+
+  if(error){
+    document.getElementById("output").innerText = "ERROR: " + error.message;
+  } else {
+    document.getElementById("output").innerText =
+      "SUCCESS: Found " + data.length + " row(s)";
+  }
+}
+
+test();
+</script>
+
+</body>
+</html>
